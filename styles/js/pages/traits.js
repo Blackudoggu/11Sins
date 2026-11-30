@@ -53,7 +53,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
   (traits) => {
-    for (const trait of traits) trait.sin = String(trait.traitsin ?? '').trim();
+    for (const trait of traits) {
+      trait.sin = String(trait.traitsin ?? '').trim();
+
+      trait.descriptionshort = String(trait.descriptionshort ?? '').trim() || trait.description;
+    }
   },
 
   (listData) => {
